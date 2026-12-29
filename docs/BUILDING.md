@@ -55,6 +55,8 @@ debug keystore, so `adb install` still works. Do not hand out a local build with
 `-PappVersionCode` above the release line: the next real release then looks like a downgrade.
 `-PappId=app.vela.dev` builds a copy that installs beside the real app.
 
+This fork defaults to `app.vela.custom` (Vela Custom), builds independently of the official app, and does not offer official APKs through its updater. For a test build, use `./gradlew :app:assembleRelease`. To update an installed custom build in place, sign each successive APK with the same private key and increment the version code. The fork's APK workflow uses debug signing when no private signing secret has been set.
+
 ## What CI does
 
 Every push to `main` or `canary` builds and tests. A push to `canary` replaces the rolling

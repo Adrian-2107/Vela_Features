@@ -12122,6 +12122,9 @@ internal fun navPuckBitmap(
     // 202 = +15% per issue #251 (2026-08-10); the earlier chain was 96 -> 112 -> 136 -> 176.
     // [scale] is the Settings "Arrow size" (issue #344): Large 1.25x, Extra large 1.5x.
     val size = (202 * scale).toInt()
+    if (shape == app.vela.ui.PuckStyle.SHAPE_CUSTOM) {
+        app.vela.ui.CustomPuck.render(size)?.let { return it }
+    }
     // The duck is ray cast at the bitmap's own size, not drawn in the 176-space below.
     if (shape == app.vela.ui.PuckStyle.SHAPE_DUCK) return SmoothDuck.flat(size)
     val bmp = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)

@@ -495,6 +495,8 @@ shadow is built once. A tap on the arrow
 while navigating opens the same choice over the map; a pick shows at once and Cancel puts back
 the old one. The new icon replaces the map symbol's image in place, so the map does not reload.
 
+In the Custom fork, choose a PNG or JPG in the navigation icon settings to use a flat custom icon. It is stored as a private, downscaled PNG, supports transparency, and uses the same heading and size as the flat arrow. Rotate it 90 degrees at a time to align the front up. The original icon choices remain available.
+
 During a pinch or a pan the arrow stays the overlay, projected again every frame. Handing it to
 the map's own flat symbol for the gesture was tried: the car vanished for several frames at each
 end of a pinch on a Pixel 4a, so that swap sits behind a test dial, off.

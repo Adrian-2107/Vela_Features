@@ -71,6 +71,8 @@ class SelfUpdater @Inject constructor(
      *  too (the check is best-effort; a launch must never block or complain about it).
      *  [UpdateCheck] decides which release each channel offers. */
     suspend fun check(installedVersionCode: Int, channel: String = CHANNEL_STABLE): UpdateInfo? = withContext(Dispatchers.IO) {
+        // A custom package cannot install the official Vela APK as an update.
+        if (context.packageName != "app.vela") return@withContext null
         val currentVersionCode = legacyCode(installedVersionCode)
         var requests = 0; var bytes = 0L
         val started = System.currentTimeMillis()

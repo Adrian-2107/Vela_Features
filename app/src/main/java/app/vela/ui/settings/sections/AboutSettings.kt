@@ -207,6 +207,7 @@ Onboarding.openDonate(context)
             onCheckedChange = { app.vela.ui.WhatsNew.setEnabled(context, it) },
         )
         GroupDivider()
+        if (context.packageName == "app.vela") {
         // Self-updater: a launch check (throttled to ~daily) plus a manual check here.
         // The system installer does the install either way.
         var selfUpdate by remember { mutableStateOf(prefs.getBoolean("self_update_check", true)) }
@@ -295,6 +296,9 @@ Onboarding.openDonate(context)
         Spacer(Modifier.height(10.dp))
         GroupDivider()
         KeepUpdatingRow()
+        } else {
+            Hint(stringResource(R.string.custom_puck_updates))
+        }
         }
         // Breathing room under the last control so the button doesn't sit right on the
         // gesture bar at the end of the scroll.

@@ -1,6 +1,16 @@
 package app.vela.ui.settings.sections
 
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.rememberCoroutineScope
+import app.vela.ui.CustomPuck
+import app.vela.ui.PuckStyle
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
@@ -390,6 +400,7 @@ internal fun NavigationSettingsScreen(vm: MapViewModel, onBack: () -> Unit) {
                 onClick = { app.vela.ui.PuckStyle.setShape(context, id) },
             )
         }
+        CustomPuckControls()
         // What the drive will show, drawn by the same code.
         val puckKey = app.vela.ui.PuckStyle.key()
         val puckPreview = androidx.compose.runtime.remember(puckKey) {
@@ -647,5 +658,59 @@ internal fun NavigationSettingsScreen(vm: MapViewModel, onBack: () -> Unit) {
             )
         }
         Spacer(Modifier.height(24.dp))
+    }
+}
+
+/** Import outside the drive screen, then use the existing size and live preview controls. */
+@Composable
+private fun CustomPuckControls() {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var loading by remember { mutableStateOf(false) }
+    var failed by remember { mutableStateOf(false) }
+    val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null && !loading) {
+            loading = true
+            failed = false
+            scope.launch {
+                try {
+                    val bitmap = withContext(Dispatchers.IO) { CustomPuck.readAndSave(context.applicationContext, uri) }
+                    CustomPuck.select(context, bitmap)
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (_: Exception) {
+                    failed = true
+                } finally {
+                    loading = false
+                }
+            }
+        }
+    }
+    TextButton(
+        onClick = {
+            failed = false
+            try {
+                picker.launch(arrayOf("image/png", "image/jpeg"))
+            } catch (_: android.content.ActivityNotFoundException) {
+                failed = true
+            }
+        },
+        enabled = !loading,
+        modifier = Modifier.padding(horizontal = 12.dp).dpadHighlight(CircleShape),
+    ) {
+        Text(stringResource(if (loading) R.string.custom_puck_loading else R.string.custom_puck_import))
+    }
+    if (failed) {
+        Text(stringResource(R.string.custom_puck_error), color = MaterialTheme.colorScheme.error,
+            modifier = Modifier.padding(horizontal = 20.dp))
+    }
+    if (PuckStyle.shape.value == PuckStyle.SHAPE_CUSTOM) {
+        Hint(stringResource(R.string.custom_puck_hint))
+        TextButton(
+            onClick = { CustomPuck.rotate(context) },
+            modifier = Modifier.padding(horizontal = 12.dp).dpadHighlight(CircleShape),
+        ) {
+            Text(stringResource(R.string.custom_puck_rotate, CustomPuck.rotation.value))
+        }
     }
 }

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vela_custom_app_name">Vela Custom</string>
+    <string name="custom_puck_shape">My image</string>
+    <string name="custom_puck_import">Choose my image (PNG or JPG)</string>
+    <string name="custom_puck_loading">Importing image…</string>
+    <string name="custom_puck_error">Could not import the image. Try another PNG or JPG.</string>
+    <string name="custom_puck_hint">Use a transparent PNG for an icon without a background. Turn the front of the image upward; the icon will follow your driving direction.</string>
+    <string name="custom_puck_rotate">Rotate 90° (now %1$d°)</string>
+    <string name="custom_puck_updates">Updates for Vela Custom come from its own build, not the official Vela updater.</string>
+</resources>

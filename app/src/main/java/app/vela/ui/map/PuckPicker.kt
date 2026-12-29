@@ -36,6 +36,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import app.vela.R
 import app.vela.ui.PuckStyle
+import app.vela.ui.CustomPuck
 import app.vela.ui.VelaDialog
 import app.vela.ui.dpadHighlight
 
@@ -47,13 +48,13 @@ import app.vela.ui.dpadHighlight
 internal object PuckPicker {
     val open = mutableStateOf(false)
 
-    val SHAPES = listOf(
+    val SHAPES get() = listOf(
         PuckStyle.SHAPE_ARROW to R.string.settings_puck_shape_arrow,
         PuckStyle.SHAPE_CAR to R.string.settings_puck_shape_car,
         PuckStyle.SHAPE_UFO to R.string.settings_puck_shape_ufo,
         PuckStyle.SHAPE_SHIP to R.string.settings_puck_shape_ship,
         PuckStyle.SHAPE_DUCK to R.string.settings_puck_shape_duck,
-    )
+    ) + if (CustomPuck.image.value != null) listOf(PuckStyle.SHAPE_CUSTOM to R.string.custom_puck_shape) else emptyList()
 
     val CAR_COLORS = listOf(
         "red" to R.string.settings_car_red, "blue" to R.string.settings_car_blue,
@@ -66,7 +67,7 @@ internal object PuckPicker {
 internal fun puckPreviewBitmap(shape: String, carColor: String, sizePx: Int): Bitmap {
     val mesh = PuckModels.forShape(shape, carColor)
     return if (mesh != null) puck3DPreviewBitmap(mesh, sizePx)
-    else navPuckBitmap(scale = sizePx / 202f, shape = PuckStyle.SHAPE_ARROW)
+    else navPuckBitmap(scale = sizePx / 202f, shape = shape)
 }
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -121,7 +122,8 @@ internal fun PuckPickerDialog(onClose: () -> Unit) {
 @Composable
 private fun PuckTile(shape: String, label: String, selected: Boolean, onClick: () -> Unit) {
     val carColor = PuckStyle.carColor.value
-    val img = remember(shape, carColor) { puckPreviewBitmap(shape, carColor, 160).asImageBitmap() }
+    val customKey = if (shape == PuckStyle.SHAPE_CUSTOM) PuckStyle.key() else ""
+    val img = remember(shape, carColor, customKey) { puckPreviewBitmap(shape, carColor, 160).asImageBitmap() }
     val tileShape = RoundedCornerShape(16.dp)
     Column(
         Modifier

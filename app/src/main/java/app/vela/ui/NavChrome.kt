@@ -47,7 +47,8 @@ object PuckStyle {
         else -> 1f
     }
     fun whiteDisc(): Boolean = style.value == STYLE_WHITE
-    fun key(): String = "${size.value}/${style.value}/${shape.value}/${carColor.value}"
+    fun key(): String = "${size.value}/${style.value}/${shape.value}/${carColor.value}" +
+        if (shape.value == SHAPE_CUSTOM) "/${CustomPuck.revision.value}/${CustomPuck.rotation.value}" else ""
 
     /** The nav icon (discussion #611): the arrow, or a top-down car in [carColor]. */
     const val SHAPE_ARROW = "arrow"
@@ -55,12 +56,14 @@ object PuckStyle {
     const val SHAPE_UFO = "ufo"
     const val SHAPE_SHIP = "ship"
     const val SHAPE_DUCK = "duck"
+    const val SHAPE_CUSTOM = "custom"
     val CAR_COLORS = listOf("red", "blue", "white", "green", "yellow")
     val shape = mutableStateOf(SHAPE_ARROW)
     val carColor = mutableStateOf("red")
     fun isCar(): Boolean = shape.value == SHAPE_CAR
 
     fun setShape(context: Context, value: String) {
+        if (value == SHAPE_CUSTOM && CustomPuck.image.value == null) return
         shape.value = value
         prefs(context).edit().putString(KEY_SHAPE, value).apply()
     }
@@ -74,7 +77,10 @@ object PuckStyle {
         val p = prefs(context)
         size.value = p.getString(KEY_SIZE, SIZE_NORMAL) ?: SIZE_NORMAL
         style.value = p.getString(KEY_STYLE, STYLE_BLUE) ?: STYLE_BLUE
-        shape.value = p.getString(KEY_SHAPE, SHAPE_ARROW) ?: SHAPE_ARROW
+        CustomPuck.init(context)
+        shape.value = (p.getString(KEY_SHAPE, SHAPE_ARROW) ?: SHAPE_ARROW).let {
+            if (it == SHAPE_CUSTOM && CustomPuck.image.value == null) SHAPE_ARROW else it
+        }
         carColor.value = p.getString(KEY_CAR_COLOR, "red")?.takeIf { it in CAR_COLORS } ?: "red"
         val dm = context.resources.displayMetrics
         screenFit = (minOf(dm.widthPixels, dm.heightPixels) / FIT_FULL_PX).coerceIn(FIT_MIN, 1f)

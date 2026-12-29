@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="custom_puck_shape">Eigenes Bild</string>
+    <string name="custom_puck_import">Eigenes Bild auswählen (PNG oder JPG)</string>
+    <string name="custom_puck_loading">Bild wird importiert…</string>
+    <string name="custom_puck_error">Bild konnte nicht importiert werden. Versuche ein anderes PNG oder JPG.</string>
+    <string name="custom_puck_hint">Nutze ein transparentes PNG für ein Symbol ohne Hintergrund. Drehe die Vorderseite nach oben; das Symbol dreht sich mit deiner Fahrtrichtung.</string>
+    <string name="custom_puck_rotate">Um 90° drehen (aktuell %1$d°)</string>
+    <string name="custom_puck_updates">Updates für Vela Custom stammen aus der eigenen Version, nicht aus der offiziellen Vela-Aktualisierung.</string>
+</resources>
