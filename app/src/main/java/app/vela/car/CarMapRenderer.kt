@@ -2331,8 +2331,9 @@ class CarMapRenderer(
             puckDrawn = true
             return
         }
-        val bmp = puckBitmap?.takeIf { puckBitmapPx == px && puckBitmapKey == key } ?: android.graphics.Bitmap.createScaledBitmap(
-            app.vela.ui.map.navPuckBitmap(scale = 1f), px, px, true,
+        val bmp = puckBitmap?.takeIf { puckBitmapPx == px && puckBitmapKey == key } ?: (
+            (if (app.vela.ui.PuckStyle.shape.value == app.vela.ui.PuckStyle.SHAPE_CUSTOM) app.vela.ui.CustomPuck.render(px) else null)
+                ?: android.graphics.Bitmap.createScaledBitmap(app.vela.ui.map.navPuckBitmap(scale = 1f), px, px, true)
         ).also { puckBitmap = it; puckBitmapPx = px; puckBitmapKey = key }
         val turn = puckTurn(proj, camUsed, here, pt)
         // Lying on the tilted road, as the phone's arrow does (its follow overlay): squashed on the
@@ -2351,7 +2352,10 @@ class CarMapRenderer(
     }
 
     /** The arrow's square side in surface pixels: [PUCK_PX] at the glance scale times the puck size setting. */
-    private fun puckPx(): Int = (PUCK_PX * glanceScale() * app.vela.ui.PuckStyle.scale()).roundToInt().coerceIn(16, 220)
+    private fun puckPx(): Int {
+        val base = (PUCK_PX * glanceScale() * app.vela.ui.PuckStyle.presetScale()).roundToInt().coerceIn(16, 220)
+        return (base * app.vela.ui.PuckStyle.customScale()).roundToInt()
+    }
 
     /** The 3D model for the icon [key] names ([app.vela.ui.PuckStyle.key]), the car's own, or null
      *  for the arrow. A duck's render that lands draws the map again. */

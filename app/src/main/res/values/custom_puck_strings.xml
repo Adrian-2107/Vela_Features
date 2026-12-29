@@ -8,4 +8,6 @@
     <string name="custom_puck_hint">Use a transparent PNG for an icon without a background. Turn the front of the image upward; the icon will follow your driving direction.</string>
     <string name="custom_puck_rotate">Rotate 90° (now %1$d°)</string>
     <string name="custom_puck_updates">Updates for Vela Custom come from its own build, not the official Vela updater.</string>
+    <string name="custom_puck_size_percent">Custom image size: %1$d%%</string>
+    <string name="custom_puck_size_hint" formatted="false">100% is the previous icon size. 200% doubles it and 300% triples it. Applies to the phone and Android Auto.</string>
 </resources>

@@ -7,4 +7,6 @@
     <string name="custom_puck_hint">Nutze ein transparentes PNG für ein Symbol ohne Hintergrund. Drehe die Vorderseite nach oben; das Symbol dreht sich mit deiner Fahrtrichtung.</string>
     <string name="custom_puck_rotate">Um 90° drehen (aktuell %1$d°)</string>
     <string name="custom_puck_updates">Updates für Vela Custom stammen aus der eigenen Version, nicht aus der offiziellen Vela-Aktualisierung.</string>
+    <string name="custom_puck_size_percent">Größe des eigenen Symbols: %1$d%%</string>
+    <string name="custom_puck_size_hint" formatted="false">100 % entspricht der bisherigen Größe. 200 % verdoppelt, 300 % verdreifacht sie. Gilt auf dem Handy und in Android Auto.</string>
 </resources>

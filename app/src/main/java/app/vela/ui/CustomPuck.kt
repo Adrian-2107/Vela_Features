@@ -20,10 +20,15 @@ internal object CustomPuck {
     private const val MAX_EDGE = 512
     private const val FILE_NAME = "custom_puck.png"
     private const val ROTATION_KEY = "custom_puck_rotation"
+    private const val SIZE_KEY = "custom_puck_size_percent"
+    const val MIN_SIZE_PERCENT = 100
+    const val MAX_SIZE_PERCENT = 300
+    const val DEFAULT_SIZE_PERCENT = 200
 
     val image = mutableStateOf<Bitmap?>(null)
     val rotation = mutableStateOf(0)
     val revision = mutableStateOf(0)
+    val sizePercent = mutableStateOf(DEFAULT_SIZE_PERCENT)
 
     private fun file(context: Context) = AtomicFile(File(context.filesDir, FILE_NAME))
     private fun prefs(context: Context) = context.getSharedPreferences("vela_settings", Context.MODE_PRIVATE)
@@ -31,6 +36,7 @@ internal object CustomPuck {
     fun init(context: Context) {
         image.value = runCatching { file(context).openRead().use { BitmapFactory.decodeStream(it) } }.getOrNull()
         rotation.value = Math.floorMod(prefs(context).getInt(ROTATION_KEY, 0), 360)
+        sizePercent.value = prefs(context).getInt(SIZE_KEY, DEFAULT_SIZE_PERCENT).coerceIn(MIN_SIZE_PERCENT, MAX_SIZE_PERCENT)
     }
 
     /** Called on a worker thread. A successful import replaces the old file atomically. */
@@ -87,6 +93,14 @@ internal object CustomPuck {
     fun rotate(context: Context) {
         rotation.value = (rotation.value + 90) % 360
         prefs(context).edit().putInt(ROTATION_KEY, rotation.value).apply()
+    }
+
+    /** Extra magnification over the existing navigation icon size. Only applies to custom images. */
+    fun setSizePercent(context: Context, percent: Int) {
+        val next = percent.coerceIn(MIN_SIZE_PERCENT, MAX_SIZE_PERCENT)
+        if (sizePercent.value == next) return
+        sizePercent.value = next
+        prefs(context).edit().putInt(SIZE_KEY, next).apply()
     }
 
     /** A transparent square, centered and aspect-preserving. MapLibre and the phone overlay

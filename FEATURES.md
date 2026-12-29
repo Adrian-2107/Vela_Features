@@ -312,7 +312,7 @@ What Vela Maps does today, one line per feature. How each one works is in [SPEC.
 - The compass switches heading-up and north-up. "Start drives north-up" sets the default, and
   "Keep north up" holds every drive north-up.
 - "Navigation icon" is an arrow, a car, a UFO, a pirate ship or a rubber duck, with "Arrow size" and
-  "Arrow colors". Tapping the arrow while navigating changes it on the spot. The Custom fork also supports importing a PNG or JPG as a private local, flat navigation icon, with 90-degree orientation correction and the existing size controls.
+  "Arrow colors". Tapping the arrow while navigating changes it on the spot. The Custom fork also supports importing a PNG or JPG as a private local, flat navigation icon, with 90-degree orientation correction, the existing size controls and a separate 100–300% image magnification slider (200% default) for the phone and Android Auto.
 - "Vibrate on turns", "Keep screen on while navigating" and "Ask before ending navigation".
 - A running drive shows over the lock screen, so the power button wakes the phone to the route.
   "Show the drive on the lock screen" turns that off.

@@ -41,14 +41,16 @@ object PuckStyle {
     val size = mutableStateOf(SIZE_NORMAL)
     val style = mutableStateOf(STYLE_BLUE)
 
-    fun scale(): Float = when (size.value) {
+    fun presetScale(): Float = when (size.value) {
         SIZE_LARGE -> 1.25f
         SIZE_XL -> 1.5f
         else -> 1f
     }
+    fun customScale(): Float = if (shape.value == SHAPE_CUSTOM) CustomPuck.sizePercent.value / 100f else 1f
+    fun scale(): Float = presetScale() * customScale()
     fun whiteDisc(): Boolean = style.value == STYLE_WHITE
     fun key(): String = "${size.value}/${style.value}/${shape.value}/${carColor.value}" +
-        if (shape.value == SHAPE_CUSTOM) "/${CustomPuck.revision.value}/${CustomPuck.rotation.value}" else ""
+        if (shape.value == SHAPE_CUSTOM) "/${CustomPuck.revision.value}/${CustomPuck.rotation.value}/${CustomPuck.sizePercent.value}" else ""
 
     /** The nav icon (discussion #611): the arrow, or a top-down car in [carColor]. */
     const val SHAPE_ARROW = "arrow"

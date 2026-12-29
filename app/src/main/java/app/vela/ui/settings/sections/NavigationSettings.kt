@@ -4,6 +4,7 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.Slider
 import androidx.compose.runtime.rememberCoroutineScope
 import app.vela.ui.CustomPuck
 import app.vela.ui.PuckStyle
@@ -11,6 +12,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlin.math.roundToInt
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
@@ -406,12 +408,13 @@ internal fun NavigationSettingsScreen(vm: MapViewModel, onBack: () -> Unit) {
         val puckPreview = androidx.compose.runtime.remember(puckKey) {
             // The alternatives preview as the 3D model they drive as; the arrow as it is drawn now.
             val shape = app.vela.ui.PuckStyle.shape.value
-            if (shape == app.vela.ui.PuckStyle.SHAPE_ARROW) app.vela.ui.map.navPuckBitmap().asImageBitmap()
+            if (shape == PuckStyle.SHAPE_CUSTOM) app.vela.ui.map.navPuckBitmap(scale = PuckStyle.scale()).asImageBitmap()
+            else if (shape == app.vela.ui.PuckStyle.SHAPE_ARROW) app.vela.ui.map.navPuckBitmap().asImageBitmap()
             else app.vela.ui.map.puckPreviewBitmap(shape, app.vela.ui.PuckStyle.carColor.value, 202).asImageBitmap()
         }
         androidx.compose.foundation.Image(
             puckPreview, contentDescription = null,
-            modifier = Modifier.padding(start = 20.dp, top = 4.dp).size(64.dp),
+            modifier = Modifier.padding(start = 20.dp, top = 4.dp).size((64 * PuckStyle.customScale()).dp),
         )
         if (app.vela.ui.PuckStyle.isCar()) {
             Row(
@@ -706,6 +709,19 @@ private fun CustomPuckControls() {
     }
     if (PuckStyle.shape.value == PuckStyle.SHAPE_CUSTOM) {
         Hint(stringResource(R.string.custom_puck_hint))
+        Text(
+            stringResource(R.string.custom_puck_size_percent, CustomPuck.sizePercent.value),
+            style = MaterialTheme.typography.titleMedium,
+            modifier = Modifier.padding(horizontal = 20.dp, vertical = 6.dp),
+        )
+        Slider(
+            value = CustomPuck.sizePercent.value.toFloat(),
+            onValueChange = { CustomPuck.setSizePercent(context, it.roundToInt()) },
+            valueRange = CustomPuck.MIN_SIZE_PERCENT.toFloat()..CustomPuck.MAX_SIZE_PERCENT.toFloat(),
+            steps = 7,
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp).dpadHighlight(DpadShape(16.dp)),
+        )
+        Hint(stringResource(R.string.custom_puck_size_hint))
         TextButton(
             onClick = { CustomPuck.rotate(context) },
             modifier = Modifier.padding(horizontal = 12.dp).dpadHighlight(CircleShape),
